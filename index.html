@@ -325,6 +325,20 @@
   .perk-fine { font-size: 12px; color: #9A9EA8; margin-top: 18px; }
   @media (max-width: 760px) { .perk-card { grid-template-columns: 1fr; padding: 24px; } .perk-code { font-size: 26px; } }
 
+  .arlo-head { margin: 36px 0 16px; }
+  .arlo-head h3 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 28px; line-height: 1.05; }
+  .arlo-head p { color: var(--muted); font-size: 15px; margin-top: 6px; }
+  .arlo-city { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: var(--blue); margin: 22px 0 10px; display: flex; align-items: center; gap: 10px; }
+  .arlo-city::after { content: ""; flex: 1; height: 1.5px; background: var(--line); }
+  .arlo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+  .arlo-card { background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; gap: 6px; transition: border-color .15s, transform .15s; }
+  .arlo-card:hover { border-color: var(--ink); transform: translateY(-2px); }
+  .arlo-card .hood { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
+  .arlo-card h4 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; line-height: 1.1; }
+  .arlo-card .addr { font-size: 14px; color: var(--muted); }
+  .arlo-card .why { font-size: 14px; color: var(--ink); margin-top: 4px; }
+  .arlo-card .btn { margin-top: 12px; align-self: flex-start; }
+
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } html { scroll-behavior: auto; } }
 </style>
 </head>
@@ -481,6 +495,61 @@
           <div class="perk-copied" id="bennieCopied" role="status">Copied!</div>
         </div>
       </div>
+      <div class="arlo-head">
+        <h3>Featured stays: Arlo Hotels</h3>
+        <p>Book any of these with code TRAVELWITHTHAD for insider rates.</p>
+      </div>
+      <div class="arlo-city">New York</div>
+      <div class="arlo-grid">
+        <div class="arlo-card">
+          <span class="hood">Midtown</span>
+          <h4>Arlo Midtown</h4>
+          <span class="addr">351 W 38th St, New York, NY</span>
+          <span class="why">In the Theater District, near Times Square.</span>
+          <a class="btn btn-ink btn-sm bennie-book" href="https://hellobennie.com?code=TRAVELWITHTHAD" target="_blank" rel="noopener">Book with code</a>
+        </div>
+        <div class="arlo-card">
+          <span class="hood">NoMad</span>
+          <h4>Arlo NoMad</h4>
+          <span class="addr">11 E 31st St, New York, NY</span>
+          <span class="why">Steps from Koreatown and the Empire State Building.</span>
+          <a class="btn btn-ink btn-sm bennie-book" href="https://hellobennie.com?code=TRAVELWITHTHAD" target="_blank" rel="noopener">Book with code</a>
+        </div>
+        <div class="arlo-card">
+          <span class="hood">SoHo</span>
+          <h4>Arlo SoHo</h4>
+          <span class="addr">231 Hudson St, New York, NY</span>
+          <span class="why">Downtown base for SoHo, Tribeca and the West Village.</span>
+          <a class="btn btn-ink btn-sm bennie-book" href="https://hellobennie.com?code=TRAVELWITHTHAD" target="_blank" rel="noopener">Book with code</a>
+        </div>
+        <div class="arlo-card">
+          <span class="hood">Williamsburg, Brooklyn</span>
+          <h4>Arlo Williamsburg</h4>
+          <span class="addr">96 Wythe Ave, Brooklyn, NY</span>
+          <span class="why">Home of the Water Tower Bar, on the Brooklyn waterfront.</span>
+          <a class="btn btn-ink btn-sm bennie-book" href="https://hellobennie.com?code=TRAVELWITHTHAD" target="_blank" rel="noopener">Book with code</a>
+        </div>
+      </div>
+      <div class="arlo-city">Chicago</div>
+      <div class="arlo-grid">
+        <div class="arlo-card">
+          <span class="hood">The Loop</span>
+          <h4>Arlo Chicago</h4>
+          <span class="addr">168 N Michigan Ave, Chicago, IL</span>
+          <span class="why">A short walk to Millennium Park and the Bean.</span>
+          <a class="btn btn-ink btn-sm bennie-book" href="https://hellobennie.com?code=TRAVELWITHTHAD" target="_blank" rel="noopener">Book with code</a>
+        </div>
+      </div>
+      <div class="arlo-city">Washington DC</div>
+      <div class="arlo-grid">
+        <div class="arlo-card">
+          <span class="hood">Judiciary Square</span>
+          <h4>Arlo Washington DC</h4>
+          <span class="addr">333 G St NW, Washington, DC</span>
+          <span class="why">Walk to Capital One Arena and Union Station.</span>
+          <a class="btn btn-ink btn-sm bennie-book" href="https://hellobennie.com?code=TRAVELWITHTHAD" target="_blank" rel="noopener">Book with code</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -576,6 +645,7 @@
     var c = document.getElementById('bennieCode'); if (c) c.textContent = BENNIE_CODE;
     var l = document.getElementById('bennieLink');
     if (l && BENNIE_LINK) { l.href = BENNIE_LINK; l.style.display = 'inline-flex'; }
+    document.querySelectorAll('.bennie-book').forEach(function (a) { if (BENNIE_LINK) a.href = BENNIE_LINK; });
   });
   function copyBennieCode() {
     var show = function () { var m = document.getElementById('bennieCopied'); m.style.display = 'block'; setTimeout(function () { m.style.display = 'none'; }, 2500); };
