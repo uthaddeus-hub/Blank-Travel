@@ -311,6 +311,20 @@
     .search .btn { width: 100%; }
     .route .code { font-size: 44px; }
   }
+  /* HOTEL PERKS (Bennie) */
+  .perk-card { background: var(--ink); color: #fff; border-radius: 22px; padding: 32px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; align-items: center; }
+  .perk-card h3 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 30px; line-height: 1.05; margin-bottom: 10px; }
+  .perk-card .tag { color: #9DB0FF; }
+  .perk-card p { color: #C9CCD3; font-size: 15px; }
+  .perk-steps { margin-top: 16px; padding-left: 20px; color: #E7E8EC; font-size: 14px; }
+  .perk-steps li { margin-bottom: 6px; }
+  .perk-code-box { background: #fff; color: var(--ink); border-radius: 18px; padding: 24px; text-align: center; border: 2px dashed var(--blue); }
+  .perk-code-label { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 8px; }
+  .perk-code { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 30px; letter-spacing: .02em; display: block; margin-bottom: 16px; word-break: break-all; }
+  .perk-copied { display: none; color: var(--mint-ink); font-weight: 700; font-size: 14px; margin-top: 10px; }
+  .perk-fine { font-size: 12px; color: #9A9EA8; margin-top: 18px; }
+  @media (max-width: 760px) { .perk-card { grid-template-columns: 1fr; padding: 24px; } .perk-code { font-size: 26px; } }
+
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } html { scroll-behavior: auto; } }
 </style>
 </head>
@@ -325,6 +339,7 @@
       <a href="#landing">Who's in town</a>
       <a href="#how">How it works</a>
       <a href="#share">Share a spot</a>
+      <a href="#perks">Hotel deals</a>
     </div>
     <a href="#become" class="btn btn-ink btn-sm">Become a local</a>
   </div>
@@ -443,6 +458,32 @@
     </div>
   </section>
 
+  <!-- HOTEL PERKS (Bennie). To change the code, edit BENNIE_CODE in the script near the bottom. -->
+  <section id="perks" style="padding-top:24px">
+    <div class="container">
+      <div class="perk-card">
+        <div>
+          <span class="tag">Hotel deals</span>
+          <h3>Need somewhere to stay?</h3>
+          <p>Blank Travel members get insider hotel rates through Bennie. Book with our code for up to 40% off standard hotel rates.</p>
+          <ol class="perk-steps">
+            <li>Copy the code.</li>
+            <li>Sign up with Bennie using the code.</li>
+            <li>Book your hotel at insider pricing.</li>
+          </ol>
+          <p class="perk-fine">Savings vary by hotel and date. Blank Travel isn't affiliated with Bennie and may earn rewards when you book with this code.</p>
+        </div>
+        <div class="perk-code-box">
+          <span class="perk-code-label">Insider Code</span>
+          <span class="perk-code" id="bennieCode">TRAVELWITHTHAD</span>
+          <button type="button" class="btn btn-blue" onclick="copyBennieCode()">Copy code</button>
+          <a class="btn btn-line" id="bennieLink" href="#" target="_blank" rel="noopener" style="display:none;margin-top:10px">Open Bennie</a>
+          <div class="perk-copied" id="bennieCopied" role="status">Copied!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="become">
     <div class="container form-grid">
       <div class="form-card">
@@ -526,6 +567,22 @@
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" id="modal"></div>
 </div>
 
+<script>
+  // ===== BENNIE HOTEL DEALS: edit these two lines =====
+  var BENNIE_CODE = 'TRAVELWITHTHAD';
+  var BENNIE_LINK = ''; // paste your Bennie sharing link between the quotes to show the "Open Bennie" button
+  // ====================================================
+  document.addEventListener('DOMContentLoaded', function () {
+    var c = document.getElementById('bennieCode'); if (c) c.textContent = BENNIE_CODE;
+    var l = document.getElementById('bennieLink');
+    if (l && BENNIE_LINK) { l.href = BENNIE_LINK; l.style.display = 'inline-flex'; }
+  });
+  function copyBennieCode() {
+    var show = function () { var m = document.getElementById('bennieCopied'); m.style.display = 'block'; setTimeout(function () { m.style.display = 'none'; }, 2500); };
+    var fallback = function () { var t = document.createElement('textarea'); t.value = BENNIE_CODE; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(t); show(); };
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(BENNIE_CODE).then(show).catch(fallback); } else { fallback(); }
+  }
+</script>
 <script>
 /* =====================================================================
    EDIT EVERYTHING HERE. This is the only part you need to change.
