@@ -690,7 +690,8 @@ const CONFIG = {
     { code: "RNO", name: "Reno" },
     { code: "BOI", name: "Boise" },
     { code: "SFO", name: "San Francisco" },
-    { code: "HOU", name: "Houston" }
+    { code: "HOU", name: "Houston" },
+    { code: "NYC", name: "New York" }
   ],
 
   // BLANK LOCATIONS EVENTS: each one gets its own check-in link + boarding pass.
@@ -699,7 +700,8 @@ const CONFIG = {
   events: [
     { slug: "atl", city: "ATL", title: "Blank Friday Atlanta", date: "2026-11-27", venue: "High Society · 3201 Cains Hill Pl", time: "10PM – 3AM", poshLink: "https://posh.vip/e/blank-locations-atl-blank-friday?t=blanktravel" },
     { slug: "hou", city: "HOU", title: "Blank Locations Houston", date: "2026-11-28", venue: "Reset · 606 Dennis St", time: "10PM – 2AM", poshLink: "https://posh.vip/e/blank-locations-htx-1?t=blanktravel" },
-    { slug: "chi", city: "CHI", title: "Blank Friday Chicago", date: "2026-11-27", venue: "Pressbox · 47 W Polk St", time: "9PM – 2AM", poshLink: "https://posh.vip/e/blank-locations-chi-blank-friday?t=blanktravel" }
+    { slug: "chi", city: "CHI", title: "Blank Friday Chicago", date: "2026-11-27", venue: "Pressbox · 47 W Polk St", time: "9PM – 2AM", poshLink: "https://posh.vip/e/blank-locations-chi-blank-friday?t=blanktravel" },
+    { slug: "nyc", city: "NYC", title: "Blank Locations New York", date: "2026-12-12", venue: "Damballa · 895 Broadway, Brooklyn", time: "10PM – 4AM", poshLink: "" }
   ],
 
 
@@ -1235,6 +1237,7 @@ const CONFIG = {
         <button class="btn btn-ink" type="submit">Get my boarding pass</button>
         <div class="msg" role="status" aria-live="polite"></div>
         ${ev.poshLink ? `<p class="ev-note">No ticket yet? <a href="${esc(ev.poshLink)}" target="_blank" rel="noopener" style="color:var(--blue);font-weight:700">Get it on Posh →</a></p>` : ""}
+        ${["NYC","CHI","DCA"].includes(ev.city) ? `<p class="ev-note">Need a hotel? <a href="${location.pathname}#perks" style="color:var(--blue);font-weight:700">Arlo insider rates with code TRAVELWITHTHAD →</a></p>` : ""}
       </form>`;
 
     const p = mine || { first_name: "Your name", from_city: "", n: null };
